@@ -1,0 +1,149 @@
+body {
+  font-family: 'Arial', sans-serif;
+  background: url('logo.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  transition: background 0.6s ease-in-out;
+}
+
+header {
+  background: rgba(30, 144, 255, 0.9);
+  color: white;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.5s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.container-logo img {
+  height: 60px;
+  border-radius: 10px;
+}
+
+.personaje {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+
+.card {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  width: 200px;
+  cursor: pointer;
+  padding: 10px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 3px solid transparent;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card.selected {
+  border-color: #ffcb05;
+  box-shadow: 0 0 15px #ffcb05;
+}
+
+.card img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+}
+
+.pokemon-types span {
+  display: inline-block;
+  background: #ccc;
+  padding: 4px 8px;
+  border-radius: 5px;
+  margin: 2px;
+  font-size: 0.8rem;
+}
+
+#battle-result {
+  margin: 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  background: rgba(255,255,255,0.8);
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 10px;
+  color: #111;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+#battle-result.show {
+  opacity: 1;
+}
+
+.battle-shake {
+  animation: shake 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes shake {
+  0% { transform: translateX(-5px); }
+  100% { transform: translateX(5px); }
+}
+
+.winner {
+  animation: glow 1s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 10px #ffd700; }
+  to { box-shadow: 0 0 25px #ffef70; }
+}
+
+.loser {
+  filter: brightness(0.6);
+}
+
+.draw {
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from { box-shadow: 0 0 10px #2196f3; }
+  to { box-shadow: 0 0 25px #00bcd4; }
+}
+            
+#battle-button, #load-more {
+  margin: 10px;
+  padding: 10px 20px;
+  background: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+#battle-button {
+  display: none;
+}
+
+.dark-mode {
+  background: #000 url('fondooscuro.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #eee;
+}
+
+.dark-mode header {
+  background: rgba(10, 25, 47, 0.95);
+}
+
+.dark-mode .card {
+  background: rgba(245, 245, 245, 0.95);
+  color: #000;
+}
